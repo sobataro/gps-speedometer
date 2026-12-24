@@ -63,7 +63,7 @@ const $ = id => document.getElementById(id);
 const MAX_ACC = 100;    // これより誤差(m)が大きい測位は使わない
 const STALE = 8000;     // この時間(ms)測位がなければ途切れたとみなす
 const HISTORY = 300000; // グラフの表示範囲(ms)
-const SCALES = [140, 180, 340];
+const SCALES = [140, 180, 360];
 
 let watchId = null, lock = null, prev = null, scale = 0, lastAt = 0;
 let max = 0, dist = 0, secs = 0, hist = [];
@@ -90,7 +90,7 @@ function drawTicks() {
 }
 
 function show(v) {
-  const need = SCALES.find(s => Math.max(max, v || 0) <= s) || 340;
+  const need = SCALES.find(s => Math.max(max, v || 0) <= s) || 360;
   if (need !== scale) { scale = need; drawTicks(); }
   $('num').textContent = v === null ? '--' : Math.round(v);
   $('needle').style.transform = `rotate(${angle(v || 0)}deg)`;
