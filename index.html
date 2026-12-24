@@ -63,7 +63,7 @@ const $ = id => document.getElementById(id);
 const MAX_ACC = 100;    // これより誤差(m)が大きい測位は使わない
 const STALE = 8000;     // この時間(ms)測位がなければ途切れたとみなす
 const HISTORY = 300000; // グラフの表示範囲(ms)
-const SCALES = [120, 160, 320];
+const SCALES = [140, 180, 340];
 
 let watchId = null, lock = null, prev = null, scale = 0, lastAt = 0;
 let max = 0, dist = 0, secs = 0, hist = [];
@@ -79,7 +79,7 @@ function meters(a, b) {
 const angle = v => -135 + 270 * Math.min(v, scale) / scale;
 
 function drawTicks() {
-  const major = scale > 160 ? 40 : 20;
+  const major = scale > 180 ? 40 : 20;
   let s = '';
   for (let v = 0; v <= scale; v += major / 4) {
     const big = v % major === 0, a = angle(v), r = a * Math.PI / 180;
@@ -90,7 +90,7 @@ function drawTicks() {
 }
 
 function show(v) {
-  const need = SCALES.find(s => Math.max(max, v || 0) <= s) || 320;
+  const need = SCALES.find(s => Math.max(max, v || 0) <= s) || 340;
   if (need !== scale) { scale = need; drawTicks(); }
   $('num').textContent = v === null ? '--' : Math.round(v);
   $('needle').style.transform = `rotate(${angle(v || 0)}deg)`;
